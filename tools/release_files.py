@@ -1,0 +1,76 @@
+"""Fixed release inventory. New files require explicit review before inclusion."""
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+FILES = (
+    'LICENSE',
+    'NOTICE',
+    'SECURITY.md',
+    'README.en.md',
+    'CHANGELOG.md',
+    'THIRD_PARTY_NOTICES.md',
+    '.github/workflows/checks.yml',
+    'examples/homenode.env.example',
+    'tests/test_startup.py',
+    'docs/images/overview.png',
+    'docs/images/mobile.png',
+
+    '.gitattributes',
+    '.gitignore',
+    'backend/collectors.py',
+    'backend/events.py',
+    'backend/homeradar.py',
+    'backend/lan.py',
+    'backend/router.py',
+    'backend/services.py',
+    'dist/app.css',
+    'dist/app.css.gz',
+    'dist/index.html',
+    'dist/index.html.gz',
+    'dist/js/activity.js',
+    'dist/js/activity.js.gz',
+    'dist/js/api.js',
+    'dist/js/api.js.gz',
+    'dist/js/app.js',
+    'dist/js/app.js.gz',
+    'dist/js/devices.js',
+    'dist/js/devices.js.gz',
+    'dist/js/monitor.js',
+    'dist/js/monitor.js.gz',
+    'dist/js/ui.js',
+    'dist/js/ui.js.gz',
+    'dist/mark.svg',
+    'dist/mark.svg.gz',
+    'docs/API.md',
+    'docs/DEPLOY.md',
+    'docs/TESTING.md',
+    'examples/homenode.service',
+    'PRIVACY.md',
+    'README.md',
+    'tests/activity_refresh.mjs',
+    'tests/browser.mjs',
+    'tests/test_backend.py',
+    'tests/test_release.py',
+    'tools/build.py',
+    'tools/homenode_pushplus.py',
+    'tools/mock_server.py',
+    'tools/package.py',
+    'tools/privacy_check.py',
+    'tools/release_files.py',
+    'web/app.css',
+    'web/index.html',
+    'web/js/activity.js',
+    'web/js/api.js',
+    'web/js/app.js',
+    'web/js/devices.js',
+    'web/js/monitor.js',
+    'web/js/ui.js',
+    'web/mark.svg',
+)
+def public_files():
+    files = [ROOT / name for name in FILES]
+    for path in files:
+        if path.is_symlink() or ROOT.resolve() not in path.resolve().parents:
+            raise ValueError("Release paths must stay inside the repository")
+        if not path.is_file():
+            raise ValueError("Missing release file: " + str(path.relative_to(ROOT)))
+    return files

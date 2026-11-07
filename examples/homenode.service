@@ -1,0 +1,22 @@
+[Unit]
+Description=HomeNode network dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/homenode
+StateDirectory=homenode
+ExecStart=/usr/bin/python3 /opt/homenode/backend/homeradar.py
+Environment=HOMENODE_DIR=/var/lib/homenode
+Environment=HOMENODE_INTERFACE=wlan0
+Environment=HOMENODE_BIND=127.0.0.1
+Environment=HOMENODE_INTERNET=0
+Environment=HOMENODE_IP_GEO=0
+EnvironmentFile=-/etc/homenode/homenode.env
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
