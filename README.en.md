@@ -19,7 +19,7 @@ The screenshots below use Mock data only. They show the layout and interactions,
 
 - A practical local dashboard for a home server or small Linux node.
 - A responsive desktop and mobile interface without a frontend framework.
-- Local-first operation with explicit switches for internet probes, geolocation, and integrations.
+- LAN-only by default, with explicit switches for internet probes, geolocation, and integrations.
 
 ## Features
 
